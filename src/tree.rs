@@ -117,7 +117,7 @@ impl<S: Schema> SledTree<S> {
     /// Applies a batch of operations atomically.
     pub fn apply_batch(&self, batch: SledBatch<S>) -> Result<()> {
         self.inner.apply_batch(batch.inner)?;
-        let _ = self.inner.flush();
+        self.inner.flush()?;
         Ok(())
     }
 
